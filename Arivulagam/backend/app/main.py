@@ -1,4 +1,4 @@
-"""FastAPI application factory for DocuMind."""
+"""FastAPI application factory for Arivulagam."""
 
 from __future__ import annotations
 
@@ -26,13 +26,13 @@ def create_app(
     embedding_service: EmbeddingProvider | None = None,
     vector_store: SessionVectorStore | None = None,
 ) -> FastAPI:
-    """Create and configure the DocuMind FastAPI application."""
+    """Create and configure the Arivulagam FastAPI application."""
     app_settings = settings or get_settings()
 
     app = FastAPI(
         title=app_settings.app_name,
         version=app_settings.app_version,
-        description="Multi-document ingestion and vector indexing foundation for DocuMind.",
+        description="Multi-document ingestion and vector indexing foundation for Arivulagam.",
     )
 
     app.add_middleware(

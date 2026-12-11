@@ -1,1 +1,0 @@
-"""DocuMind backend application package."""

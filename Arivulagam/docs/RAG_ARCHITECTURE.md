@@ -1,6 +1,6 @@
-# DocuMind RAG Architecture — Phase 1
+# Arivulagam RAG Architecture — Phase 1
 
-This document describes the Phase 1 document ingestion and vector indexing pipeline implemented in `DocuMind/backend`.
+This document describes the Phase 1 document ingestion and vector indexing pipeline implemented in `Arivulagam/backend`.
 
 ---
 
@@ -57,7 +57,7 @@ This document describes the Phase 1 document ingestion and vector indexing pipel
 `SessionVectorStore` wraps `chromadb.EphemeralClient()` with a cosine-similarity collection (`hnsw:space: cosine`).
 
 - **Session Lifecycle**:
-  - Uses a unique per-instance collection name (`documind_session_<id>`) in memory so no document text or embeddings are written to disk.
+  - Uses a unique per-instance collection name (`arivulagam_session_<id>`) in memory so no document text or embeddings are written to disk.
   - Tracks active documents by `document_id` under a thread lock.
   - Detects duplicate documents by `document_id` (derived from content hash) and skips re-indexing (`already_indexed`) rather than duplicating vectors.
   - `reset_session()` deletes the ChromaDB collection, recreates a fresh empty collection, and clears in-memory document metadata.

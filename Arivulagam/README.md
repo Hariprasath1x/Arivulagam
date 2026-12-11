@@ -1,6 +1,6 @@
-# DocuMind — Phase 1: Document Ingestion & Vector Indexing Foundation
+# Arivulagam — Phase 1: Document Ingestion & Vector Indexing Foundation
 
-DocuMind is a local-first, multi-document conversational AI application built with Retrieval-Augmented Generation (RAG). **Phase 1** establishes the environment, multi-format document ingestion, token-aware chunking, local Ollama embedding generation, and ephemeral session-scoped ChromaDB vector indexing, along with a minimal React upload interface.
+Arivulagam is a local-first, multi-document conversational AI application built with Retrieval-Augmented Generation (RAG). **Phase 1** establishes the environment, multi-format document ingestion, token-aware chunking, local Ollama embedding generation, and ephemeral session-scoped ChromaDB vector indexing, along with a minimal React upload interface.
 
 *(Question-answering, retrieval-augmented generation prompts, and LLM inference with `qwen3.5:4b` are deferred to Phase 2.)*
 
@@ -85,7 +85,7 @@ For a detailed design walkthrough of each stage, see [docs/RAG_ARCHITECTURE.md](
 
 ### Backend
 ```bash
-cd DocuMind/backend
+cd Arivulagam/backend
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -95,7 +95,7 @@ cp .env.example .env
 
 ### Frontend
 ```bash
-cd DocuMind/frontend
+cd Arivulagam/frontend
 npm install
 ```
 
@@ -110,14 +110,14 @@ ollama serve
 
 ### 2. Start Backend API Server
 ```bash
-cd DocuMind/backend
+cd Arivulagam/backend
 .venv/bin/uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 Health check: `http://127.0.0.1:8000/health`
 
 ### 3. Start Frontend Dev Server
 ```bash
-cd DocuMind/frontend
+cd Arivulagam/frontend
 npm run dev
 ```
 Open `http://localhost:5173` in your browser. Vite proxies `/api` and `/health` requests to `http://127.0.0.1:8000`.
@@ -147,7 +147,7 @@ All uploaded documents belong to an **ephemeral, single-session in-memory Chroma
 ## Running Tests
 
 ```bash
-cd DocuMind/backend
+cd Arivulagam/backend
 .venv/bin/pytest -v
 ```
 The test suite includes unit tests (with synthetic PDFs, DOCX files with tables, TXT encodings, and mocked Ollama errors) as well as a real integration test (`tests/test_ollama_integration.py`) that exercises `nomic-embed-text` and in-memory ChromaDB end-to-end when local Ollama is running.

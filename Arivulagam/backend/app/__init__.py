@@ -1,0 +1,1 @@
+"""Arivulagam backend application package."""

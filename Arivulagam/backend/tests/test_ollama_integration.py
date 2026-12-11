@@ -35,7 +35,7 @@ def test_real_ollama_embedding_and_chromadb_pipeline(make_pdf_bytes) -> None:
 
     pdf_bytes = make_pdf_bytes(
         [
-            "DocuMind uses nomic-embed-text locally through Ollama to index PDF pages.",
+            "Arivulagam uses nomic-embed-text locally through Ollama to index PDF pages.",
             "ChromaDB runs in memory for session-scoped multi-document retrieval.",
         ]
     )
@@ -44,7 +44,7 @@ def test_real_ollama_embedding_and_chromadb_pipeline(make_pdf_bytes) -> None:
     upload = client.post(
         "/api/v1/documents/upload",
         files=[
-            ("files", ("documind_guide.pdf", pdf_bytes, "application/pdf")),
+            ("files", ("arivulagam_guide.pdf", pdf_bytes, "application/pdf")),
             ("files", ("energy.txt", txt_bytes, "text/plain")),
         ],
     )
@@ -55,12 +55,12 @@ def test_real_ollama_embedding_and_chromadb_pipeline(make_pdf_bytes) -> None:
     assert all(item["indexing_status"] == "indexed" for item in payload["indexed_documents"])
 
     # Verify real semantic search ranks the relevant PDF page above the unrelated TXT file.
-    query_vector = embedding_service.embed_query("How does DocuMind store vectors?")
+    query_vector = embedding_service.embed_query("How does Arivulagam store vectors?")
     assert len(query_vector) == 768
 
     matches = app.state.vector_store.query(query_vector, top_k=3)
     assert len(matches) == 3
-    assert matches[0]["filename"] == "documind_guide.pdf"
+    assert matches[0]["filename"] == "arivulagam_guide.pdf"
     assert matches[0]["page_number"] in (1, 2)
 
     reset = client.delete("/api/v1/documents/session")

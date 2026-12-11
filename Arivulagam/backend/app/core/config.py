@@ -6,7 +6,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    """Centralized configuration for DocuMind backend."""
+    """Centralized configuration for Arivulagam backend."""
 
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -14,7 +14,7 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    app_name: str = "DocuMind"
+    app_name: str = "Arivulagam"
     app_version: str = "0.1.0"
     api_v1_prefix: str = "/api/v1"
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"

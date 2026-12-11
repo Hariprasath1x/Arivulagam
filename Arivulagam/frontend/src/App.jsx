@@ -138,7 +138,7 @@ export default function App() {
             </div>
             <div>
               <h1 className="text-lg font-semibold tracking-tight text-slate-900">
-                DocuMind
+                Arivulagam
               </h1>
               <p className="text-xs text-slate-500">
                 Phase 1 — Multi-Document Ingestion &amp; Vector Indexing

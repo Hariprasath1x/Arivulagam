@@ -33,7 +33,7 @@ class SessionVectorStore:
     ) -> None:
         self._lock = Lock()
         self._client: ClientAPI = client if client is not None else chromadb.EphemeralClient()
-        self.collection_name = collection_name or f"documind_session_{uuid4().hex[:12]}"
+        self.collection_name = collection_name or f"arivulagam_session_{uuid4().hex[:12]}"
         self._collection = self._get_or_create_collection()
         self._documents: dict[str, SessionDocumentInfo] = {}
 

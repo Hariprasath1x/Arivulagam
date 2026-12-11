@@ -11,7 +11,7 @@ def test_load_valid_pdf_preserves_page_metadata(make_pdf_bytes) -> None:
     loader = DocumentLoader()
     pdf_bytes = make_pdf_bytes(
         [
-            "Page one introduces DocuMind architecture.",
+            "Page one introduces Arivulagam architecture.",
             "",  # Empty page should be tolerated without failing
             "Page three covers vector retrieval.",
         ]
@@ -24,7 +24,7 @@ def test_load_valid_pdf_preserves_page_metadata(make_pdf_bytes) -> None:
     assert doc.page_count == 3
     assert len(doc.segments) == 2
     assert doc.segments[0].page_number == 1
-    assert "DocuMind architecture" in doc.segments[0].text
+    assert "Arivulagam architecture" in doc.segments[0].text
     assert doc.segments[1].page_number == 3
     assert "vector retrieval" in doc.segments[1].text
     assert doc.word_count > 0
@@ -34,7 +34,7 @@ def test_load_valid_pdf_preserves_page_metadata(make_pdf_bytes) -> None:
 def test_load_valid_docx_extracts_paragraphs_and_tables(make_docx_bytes) -> None:
     loader = DocumentLoader()
     docx_bytes = make_docx_bytes(
-        paragraphs=["Project Overview", "DocuMind supports local embeddings."],
+        paragraphs=["Project Overview", "Arivulagam supports local embeddings."],
         table_rows=[
             ["Component", "Technology"],
             ["Vector DB", "ChromaDB"],
@@ -59,7 +59,7 @@ def test_load_valid_txt_utf8_and_cp1252() -> None:
     loader = DocumentLoader()
 
     utf8_doc = loader.load_document(
-        "notes.txt", "\ufeffDocuMind supports UTF-8 café naïve.".encode("utf-8")
+        "notes.txt", "\ufeffArivulagam supports UTF-8 café naïve.".encode("utf-8")
     )
     assert utf8_doc.format == "txt"
     assert utf8_doc.page_count is None

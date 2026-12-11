@@ -33,7 +33,7 @@ def test_health_endpoint() -> None:
     assert response.status_code == 200
     payload = response.json()
     assert payload["status"] == "ok"
-    assert payload["app_name"] == "DocuMind"
+    assert payload["app_name"] == "Arivulagam"
     assert payload["embedding_model"] == "nomic-embed-text"
     assert payload["active_documents"] == 0
 
@@ -46,7 +46,7 @@ def test_multi_document_upload_listing_duplicate_and_reset(
 
     pdf_bytes = make_pdf_bytes(["Secret internal PDF text on page one."])
     docx_bytes = make_docx_bytes(["Word document summary."], [["Col1", "Col2"], ["A", "B"]])
-    txt_bytes = b"Plain text notes for DocuMind."
+    txt_bytes = b"Plain text notes for Arivulagam."
 
     upload_resp = client.post(
         "/api/v1/documents/upload",
