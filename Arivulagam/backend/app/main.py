@@ -7,10 +7,12 @@ import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import documents, health
+from app.api.routes import chat, documents, health
 from app.core.config import Settings, get_settings
 from app.services.document_loader import DocumentLoader
 from app.services.embedding_service import EmbeddingProvider, OllamaEmbeddingService
+from app.services.generation_service import GenerationProvider, OllamaGenerationService
+from app.services.retriever import RetrievalService
 from app.services.text_chunker import TextChunker
 from app.services.vector_store import SessionVectorStore
 
@@ -25,6 +27,8 @@ def create_app(
     settings: Settings | None = None,
     embedding_service: EmbeddingProvider | None = None,
     vector_store: SessionVectorStore | None = None,
+    retrieval_service: RetrievalService | None = None,
+    generation_service: GenerationProvider | None = None,
 ) -> FastAPI:
     """Create and configure the Arivulagam FastAPI application."""
     app_settings = settings or get_settings()
@@ -32,7 +36,7 @@ def create_app(
     app = FastAPI(
         title=app_settings.app_name,
         version=app_settings.app_version,
-        description="Multi-document ingestion and vector indexing foundation for Arivulagam.",
+        description="Multi-document ingestion, vector indexing, and grounded RAG chat for Arivulagam.",
     )
 
     app.add_middleware(
@@ -66,9 +70,30 @@ def create_app(
     app.state.vector_store = (
         vector_store if vector_store is not None else SessionVectorStore()
     )
+    app.state.retrieval_service = (
+        retrieval_service
+        if retrieval_service is not None
+        else RetrievalService(
+            embedding_service=app.state.embedding_service,
+            vector_store=app.state.vector_store,
+            top_k=app_settings.retrieval_top_k,
+            max_cosine_distance=app_settings.retrieval_max_cosine_distance,
+        )
+    )
+    app.state.generation_service = (
+        generation_service
+        if generation_service is not None
+        else OllamaGenerationService(
+            model_name=app_settings.ollama_generation_model,
+            base_url=app_settings.ollama_base_url,
+            temperature=app_settings.ollama_generation_temperature,
+            timeout_seconds=app_settings.ollama_generation_timeout_seconds,
+        )
+    )
 
     app.include_router(health.router)
     app.include_router(documents.router, prefix=app_settings.api_v1_prefix)
+    app.include_router(chat.router, prefix=app_settings.api_v1_prefix)
 
     return app
 

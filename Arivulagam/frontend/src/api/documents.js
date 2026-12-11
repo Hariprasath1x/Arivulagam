@@ -40,3 +40,14 @@ export async function resetSession() {
   });
   return parseJsonResponse(response);
 }
+
+export async function askQuestion(question) {
+  const response = await fetch(`${API_BASE}/api/v1/chat`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ question }),
+  });
+  return parseJsonResponse(response);
+}

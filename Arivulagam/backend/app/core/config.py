@@ -25,6 +25,8 @@ class Settings(BaseSettings):
     ollama_embedding_dimensions: int = 768
     ollama_generation_model: str = "qwen3.5:4b"
     ollama_timeout_seconds: float = 60.0
+    ollama_generation_timeout_seconds: float = Field(default=90.0, gt=0.0)
+    ollama_generation_temperature: float = Field(default=0.0, ge=0.0, le=1.0)
 
     # Ingestion limits
     max_file_size_mb: int = Field(default=20, ge=1)
@@ -36,6 +38,10 @@ class Settings(BaseSettings):
 
     # Embedding batching
     embedding_batch_size: int = Field(default=32, ge=1)
+
+    # Retrieval settings (cosine distance: lower indicates greater similarity)
+    retrieval_top_k: int = Field(default=5, ge=1, le=20)
+    retrieval_max_cosine_distance: float = Field(default=0.50, gt=0.0, le=2.0)
 
     @property
     def max_file_size_bytes(self) -> int:
