@@ -463,7 +463,7 @@ npm run build
 
 - **Independent Audit & Manual Browser Testing:**
   - **Independent Phase 2 RAG Audit:** **APPROVED WITH LIMITATIONS** (sound retrieval, citation-ID validation, and abstention; no P0/P1 defects; see limitations below).
-  - **Manual Browser Smoke Test:** **NOT TESTED** — automated Chrome DevTools connection was unavailable during the audit, so an interactive end-to-end browser click-through remains to be completed manually.
+  - **Manual Browser Smoke Test:** **PASSED** — manual browser smoke test completed after Phase 2 verification (automated browser E2E tests are not yet implemented).
 
 ---
 
