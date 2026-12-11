@@ -1,6 +1,6 @@
 # Arivulagam RAG Architecture — Phase 1 & Phase 2
 
-This document describes the complete local Retrieval-Augmented Generation (RAG) pipeline implemented in `Arivulagam/backend`, covering ingestion, retrieval, grounded Qwen generation, citation validation, and abstention.
+This document describes the complete local Retrieval-Augmented Generation (RAG) pipeline implemented in `backend/`, covering ingestion, retrieval, grounded Qwen generation, citation validation, and abstention.
 
 ---
 

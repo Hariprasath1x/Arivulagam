@@ -84,6 +84,20 @@ General-purpose Large Language Models (LLMs) answer questions from their pre-tra
 
 Arivulagam separates **document ingestion** (preparing and indexing files) from **question answering** (retrieving relevant evidence and generating a grounded answer). Both stages call local models hosted by Ollama: `nomic-embed-text` handles vector embeddings exclusively, while `qwen3.5:4b` handles answer generation exclusively.
 
+### Repository Structure
+
+```text
+Arivulagam/
+├── backend/          # FastAPI API, ingestion, chunking, embeddings, ChromaDB, Qwen RAG, pytest suite
+├── frontend/         # React + Vite + Tailwind CSS application
+├── docs/             # Architecture documentation (docs/RAG_ARCHITECTURE.md)
+├── README.md         # Project overview, diagrams, setup, and verification status
+├── start.sh          # One-command local launcher
+└── .gitignore
+```
+
+For the detailed 11-stage backend pipeline notes, see [docs/RAG_ARCHITECTURE.md](docs/RAG_ARCHITECTURE.md).
+
 ```mermaid
 flowchart LR
     User["User (Browser)"] <-->|"Upload Files / Ask Questions"| FE["React + Vite Frontend (:5173)"]
@@ -369,8 +383,8 @@ From the **repository root** (where `start.sh` is located), run:
 ```
 
 ### What `start.sh` Does
-1. **Validates directories & manifests:** Confirms `Arivulagam/backend`, `Arivulagam/frontend`, `requirements.txt`, `package.json`, and `package-lock.json` exist.
-2. **Checks toolchains & dependencies:** Reuses `Arivulagam/backend/.venv` (Python 3.13), installs Python packages only if required imports are missing, and runs `npm ci` in `Arivulagam/frontend` only if `node_modules` / `vite` is missing.
+1. **Validates directories & manifests:** Confirms `backend/`, `frontend/`, `backend/requirements.txt`, `frontend/package.json`, and `frontend/package-lock.json` exist.
+2. **Checks toolchains & dependencies:** Reuses `backend/.venv` (Python 3.13), installs Python packages only if required imports are missing, and runs `npm ci` in `frontend/` only if `node_modules` / `vite` is missing.
 3. **Verifies Ollama & models:** Queries Ollama at `http://127.0.0.1:11434/api/tags` and confirms both `qwen3.5:4b` and `nomic-embed-text` are available (and checks ports `8000` and `5173` are free).
 4. **Starts both servers:** Launches Uvicorn (`app.main:app` on `127.0.0.1:8000`) and Vite (`npm run dev` on port `5173`), waits for `/health` and Vite readiness, and displays:
    - **Application (Frontend):** `http://localhost:5173`
@@ -384,9 +398,9 @@ From the **repository root** (where `start.sh` is located), run:
 
 If you prefer running each service manually in separate terminals:
 
-### 1. Backend Setup & Startup (`Arivulagam/backend`)
+### 1. Backend Setup & Startup (`backend/`)
 ```bash
-cd Arivulagam/backend
+cd backend
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -395,9 +409,9 @@ cp .env.example .env   # Optional: customize settings
 ```
 *(If multiple Python versions are installed, create `.venv` with Python 3.13, e.g., `$HOME/.pyenv/shims/python -m venv .venv`.)*
 
-### 2. Frontend Setup & Startup (`Arivulagam/frontend`)
+### 2. Frontend Setup & Startup (`frontend/`)
 ```bash
-cd Arivulagam/frontend
+cd frontend
 npm ci
 npm run dev
 ```
@@ -406,11 +420,11 @@ Vite serves the UI at `http://localhost:5173` and proxies `/api` and `/health` r
 ### 3. Running Tests & Production Build
 ```bash
 # Backend unit, grounding, API, and real Ollama integration tests
-cd Arivulagam/backend
+cd backend
 .venv/bin/pytest -v
 
 # Frontend production build
-cd Arivulagam/frontend
+cd frontend
 npm run build
 ```
 
@@ -418,7 +432,7 @@ npm run build
 
 ## 16. Configuration
 
-`Arivulagam/backend/.env.example` documents all supported environment variables loaded by `pydantic-settings` from `Arivulagam/backend/.env` (optional—sensible defaults in `app/core/config.py` apply if `.env` is absent). Never store real secrets or machine-specific paths in tracked files.
+`backend/.env.example` documents all supported environment variables loaded by `pydantic-settings` from `backend/.env` (optional—sensible defaults in `app/core/config.py` apply if `.env` is absent). Never store real secrets or machine-specific paths in tracked files.
 
 | Variable | Default | Description |
 |---|---|---|
